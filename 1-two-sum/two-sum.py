@@ -1,14 +1,8 @@
 class Solution(object):
     def twoSum(self, nums, target):
-        """
-        :type nums: List[int]
-        :type target: int
-        :rtype: List[int]
-        """
-        hash={}
+        h={}
         for i in range(len(nums)):
-            if target-nums[i] not in hash:
-                hash[nums[i]]=i
+            if target-nums[i] in h:
+                return(i,h[target-nums[i]])
             else:
-                return (i,hash[target-nums[i]])
-        
+                h[nums[i]]=i
