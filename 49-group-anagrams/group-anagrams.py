@@ -1,11 +1,13 @@
 class Solution(object):
     def groupAnagrams(self, strs):
-        result={}
+        h={}
         for i in strs:
-            key="".join(sorted(i))
-            if key not in result:
-                result[key]=[i]
+            s="".join(sorted(i))
+            if s in h:
+                h[s].append(i)
             else:
-                result[key].append(i)
-        return list(result.values())
-        
+                h[s]=[i]
+        result=[]
+        for val in h.values():
+            result+=[val]
+        return result
