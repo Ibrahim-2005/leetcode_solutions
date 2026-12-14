@@ -1,21 +1,13 @@
 class Solution(object):
     def longestConsecutive(self, nums):
-        """
-        :type nums: List[int]
-        :rtype: int
-        """
-        nums=sorted(nums)
-        if not nums:
-            return 0
-        maxlen=1
-        current=1
-        for i in range(1,len(nums)):
-            if nums[i]==nums[i-1]:
-                continue
-            elif nums[i] == nums[i-1] +1:
-                current+=1
-            else:
-                current=1
-            maxlen=max(maxlen,current)
-        return maxlen
-            
+        nums=set(nums)
+        max_length=0
+        for i in nums:
+            if not i-1 in nums:
+                start=i
+                length=1
+                while start+1 in nums:
+                    length+=1
+                    start+=1
+                max_length=max(max_length,length)
+        return max_length
