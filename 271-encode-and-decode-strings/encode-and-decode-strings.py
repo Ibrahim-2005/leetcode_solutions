@@ -1,17 +1,19 @@
 class Solution:
     def encode(self, strs: List[str]) -> str:
-        res = ""
+        encoded=""
         for i in strs:
-            res += str(len(i)) + "#" + i
-        return res
+            encoded=encoded+str(len(i))+"#"+i
+        return encoded 
     def decode(self, s: str) -> List[str]:
-        res = []
-        i = 0
-        while i < len(s):
-            j = i
-            while s[j] != "#":
-                j += 1
-            length = int(s[i:j])
-            res.append(s[j + 1 : j + 1 + length])
-            i = j + 1 + length
-        return res
+        result=[]
+        i=0
+        while i<len(s):
+            start=i
+            while s[i]!="#":
+                i+=1
+            length=int(s[start:i])
+            i+=1
+            word=s[i:length+i]
+            result.append(word)
+            i+=length
+        return result
