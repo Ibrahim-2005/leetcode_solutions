@@ -1,6 +1,5 @@
 class Solution(object):
-
-    def checkInclusion(self,s1, s2):
+    def checkInclusion(self, s1, s2):
         if len(s1)>len(s2):
             return False
         need={}
@@ -21,3 +20,4 @@ class Solution(object):
             if window==need:
                 return True
         return False
+        
