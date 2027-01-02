@@ -1,17 +1,14 @@
 class Solution(object):
     def isValid(self, s):
-        st = []
-
-        for c in s:
-
-            if c == '(':
-                st.append(')')
-            elif c == '{':
-                st.append('}')
-            elif c == '[':
-                st.append(']')
-            else:
-                if not st or st.pop() != c:
+        brackets={")":"(","]":"[","}":"{"}
+        stack=[]
+        for brac in s:
+            if brac in brackets:
+                if not stack:
                     return False
-
-        return len(st) == 0
+                if stack[-1]!=brackets[brac]:
+                    return False
+                stack.pop()
+            else:
+                stack.append(brac)
+        return not stack
